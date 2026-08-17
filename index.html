@@ -1,0 +1,2495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Exam Countdown & Study Planner</title>
+
+<style>
+/* =========================================================
+   EXAM COUNTDOWN & STUDY PLANNER
+   COMPLETE HTML + CSS + JAVASCRIPT
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+:root {
+    --primary: #5b5bd6;
+    --primary-dark: #4545b5;
+    --secondary: #7c3aed;
+    --accent: #06b6d4;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --warning: #f59e0b;
+
+    --bg: #f5f7fb;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --dark: #111827;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.header {
+    background: linear-gradient(
+        135deg,
+        #4f46e5,
+        #7c3aed
+    );
+
+    color: white;
+    padding: 25px 20px;
+    box-shadow: 0 8px 30px rgba(79, 70, 229, 0.18);
+}
+
+.header-content {
+    max-width: 1150px;
+    margin: auto;
+    text-align: center;
+}
+
+.header-icon {
+    font-size: 42px;
+    margin-bottom: 5px;
+}
+
+.header h1 {
+    font-size: clamp(28px, 5vw, 45px);
+    font-weight: 800;
+}
+
+.header p {
+    margin-top: 5px;
+    opacity: 0.9;
+    font-size: 15px;
+}
+
+/* =========================================================
+   MAIN CONTAINER
+   ========================================================= */
+
+.container {
+    width: 92%;
+    max-width: 1150px;
+    margin: 35px auto;
+}
+
+/* =========================================================
+   CARDS
+   ========================================================= */
+
+.card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 28px;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+}
+
+.card-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.card-title h2 {
+    font-size: 22px;
+}
+
+.card-title-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #eef2ff;
+    color: var(--primary);
+    font-size: 20px;
+}
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full {
+    grid-column: span 2;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 7px;
+    color: #374151;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 9px;
+    background: #fff;
+    color: var(--text);
+    outline: none;
+    font-size: 14px;
+    transition: 0.25s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(91, 91, 214, 0.1);
+}
+
+.form-group textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.form-help {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+/* =========================================================
+   TIME INPUT
+   ========================================================= */
+
+.time-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.time-box {
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+.time-box h4 {
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.time-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.time-inputs input {
+    width: 100%;
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.button-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.btn {
+    border: none;
+    border-radius: 9px;
+    padding: 13px 21px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.25s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    box-shadow: 0 8px 20px rgba(91, 91, 214, 0.2);
+}
+
+.btn-secondary {
+    background: #eef2ff;
+    color: var(--primary);
+}
+
+.btn-secondary:hover {
+    background: #e0e7ff;
+}
+
+.btn-danger {
+    background: #fee2e2;
+    color: var(--danger);
+}
+
+.btn-danger:hover {
+    background: #fecaca;
+}
+
+.btn-success {
+    background: #dcfce7;
+    color: var(--success);
+}
+
+/* =========================================================
+   MESSAGE
+   ========================================================= */
+
+.message {
+    display: none;
+    padding: 14px 16px;
+    border-radius: 9px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.message.show {
+    display: block;
+}
+
+.message.success {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.message.error {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+/* =========================================================
+   COUNTDOWN
+   ========================================================= */
+
+.countdown-section {
+    display: none;
+}
+
+.countdown-section.show {
+    display: block;
+}
+
+.countdown-box {
+    background:
+        linear-gradient(
+            135deg,
+            #4f46e5,
+            #7c3aed
+        );
+
+    color: white;
+    padding: 28px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.countdown-box h2 {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.countdown-date {
+    opacity: 0.85;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 600px;
+    margin: auto;
+}
+
+.countdown-item {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 15px 10px;
+}
+
+.countdown-number {
+    font-size: clamp(25px, 5vw, 40px);
+    font-weight: 800;
+}
+
+.countdown-label {
+    font-size: 11px;
+    opacity: 0.8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* =========================================================
+   PLAN HEADER
+   ========================================================= */
+
+.plan-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.plan-header h2 {
+    font-size: 25px;
+}
+
+.plan-date {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* =========================================================
+   PLAN SUMMARY
+   ========================================================= */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin: 25px 0;
+}
+
+.summary-item {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    padding: 17px;
+    border-radius: 11px;
+}
+
+.summary-number {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.summary-label {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* =========================================================
+   FLOWCHART
+   ========================================================= */
+
+.flowchart-wrapper {
+    overflow-x: auto;
+    padding: 25px 10px;
+}
+
+.flowchart {
+    min-width: 650px;
+    max-width: 900px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.flow-node {
+    width: min(100%, 650px);
+    padding: 17px 20px;
+    border-radius: 12px;
+    text-align: center;
+    position: relative;
+    border: 2px solid;
+}
+
+.flow-node.exam {
+    background: #eef2ff;
+    border-color: var(--primary);
+    color: #3730a3;
+}
+
+.flow-node.topic {
+    background: #ecfeff;
+    border-color: var(--accent);
+    color: #155e75;
+}
+
+.flow-node.subtopic {
+    background: #f5f3ff;
+    border-color: #8b5cf6;
+    color: #5b21b6;
+}
+
+.flow-node.study {
+    background: #f0fdf4;
+    border-color: var(--success);
+    color: #166534;
+}
+
+.flow-node strong {
+    display: block;
+    font-size: 16px;
+}
+
+.flow-node small {
+    display: block;
+    margin-top: 3px;
+    opacity: 0.8;
+}
+
+.flow-arrow {
+    width: 2px;
+    height: 35px;
+    background: #cbd5e1;
+    position: relative;
+}
+
+.flow-arrow::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: -5px;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 8px solid #cbd5e1;
+}
+
+.topic-group {
+    width: min(100%, 650px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.topic-children {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.sub-node {
+    background: #faf5ff;
+    border: 1px solid #c4b5fd;
+    color: #5b21b6;
+    padding: 13px;
+    border-radius: 9px;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* =========================================================
+   PREVIOUS PLANS
+   ========================================================= */
+
+.previous-section {
+    display: none;
+}
+
+.previous-section.show {
+    display: block;
+}
+
+.previous-plan {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 15px;
+    background: #fff;
+    transition: 0.2s;
+}
+
+.previous-plan:hover {
+    box-shadow: 0 8px 25px rgba(0,0,0,.05);
+}
+
+.previous-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.previous-top h3 {
+    font-size: 18px;
+}
+
+.previous-meta {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.previous-top .btn {
+    padding: 9px 14px;
+}
+
+.no-plans {
+    text-align: center;
+    padding: 35px;
+    color: var(--muted);
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.footer {
+    text-align: center;
+    padding: 30px 20px;
+    background: var(--dark);
+    color: #9ca3af;
+    margin-top: 40px;
+}
+
+.footer strong {
+    color: white;
+}
+
+/* =========================================================
+   ANIMATION
+   ========================================================= */
+
+.fade-in {
+    animation: fadeIn 0.45s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 800px) {
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: span 1;
+    }
+
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .time-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .countdown-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+
+    .container {
+        width: 94%;
+        margin-top: 20px;
+    }
+
+    .card {
+        padding: 20px;
+        border-radius: 12px;
+    }
+
+    .header {
+        padding: 22px 15px;
+    }
+
+    .header-icon {
+        font-size: 35px;
+    }
+
+    .button-row {
+        flex-direction: column;
+    }
+
+    .button-row .btn {
+        width: 100%;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .topic-children {
+        grid-template-columns: 1fr;
+    }
+
+    .countdown-grid {
+        gap: 8px;
+    }
+
+    .countdown-item {
+        padding: 12px 5px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================================================
+     HEADER
+     ========================================================= -->
+
+<header class="header">
+
+    <div class="header-content">
+
+        <div class="header-icon">
+            📚
+        </div>
+
+        <h1>
+            Exam Countdown & Study Planner
+        </h1>
+
+        <p>
+            Plan smarter. Study better. Achieve your goals.
+        </p>
+
+    </div>
+
+</header>
+
+
+<main class="container">
+
+    <!-- =====================================================
+         INPUT FORM
+         ===================================================== -->
+
+    <section class="card">
+
+        <div class="card-title">
+
+            <div class="card-title-icon">
+                📝
+            </div>
+
+            <h2>
+                Create Your Study Plan
+            </h2>
+
+        </div>
+
+
+        <div id="message" class="message"></div>
+
+
+        <form id="studyForm">
+
+            <div class="form-grid">
+
+                <!-- EXAM NAME -->
+
+                <div class="form-group">
+
+                    <label for="examName">
+                        Exam Name *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="examName"
+                        placeholder="Example: Semester Examination"
+                        required>
+
+                </div>
+
+
+                <!-- EXAM DATE -->
+
+                <div class="form-group">
+
+                    <label for="examDate">
+                        Exam Date *
+                    </label>
+
+                    <input
+                        type="date"
+                        id="examDate"
+                        required>
+
+                </div>
+
+
+                <!-- TOPICS -->
+
+                <div class="form-group full">
+
+                    <label for="topics">
+                        Study Topics *
+                    </label>
+
+                    <textarea
+                        id="topics"
+                        placeholder="Example: Mathematics, Physics, Chemistry, Computer Science"
+                        required></textarea>
+
+                    <div class="form-help">
+                        Enter topics separated by commas.
+                    </div>
+
+                </div>
+
+
+                <!-- SUBTOPICS -->
+
+                <div class="form-group full">
+
+                    <label for="subtopics">
+                        Sub-topics *
+                    </label>
+
+                    <textarea
+                        id="subtopics"
+                        placeholder="Example: Algebra, Mechanics, Organic Chemistry, Programming"
+                        required></textarea>
+
+                    <div class="form-help">
+                        Enter sub-topics separated by commas.
+                    </div>
+
+                </div>
+
+
+                <!-- STUDY TIME -->
+
+                <div class="form-group full">
+
+                    <label>
+                        Study Time Allocation
+                    </label>
+
+                    <div class="time-grid">
+
+                        <!-- TOPIC TIME -->
+
+                        <div class="time-box">
+
+                            <h4>
+                                ⏱️ Study Time Per Topic
+                            </h4>
+
+                            <div class="time-inputs">
+
+                                <input
+                                    type="number"
+                                    id="topicHours"
+                                    min="0"
+                                    max="24"
+                                    value="1"
+                                    placeholder="Hours">
+
+                                <input
+                                    type="number"
+                                    id="topicMinutes"
+                                    min="0"
+                                    max="59"
+                                    value="0"
+                                    placeholder="Minutes">
+
+                            </div>
+
+                            <div class="form-help">
+                                Hours / Minutes
+                            </div>
+
+                        </div>
+
+
+                        <!-- SUBTOPIC TIME -->
+
+                        <div class="time-box">
+
+                            <h4>
+                                ⏱️ Study Time Per Sub-topic
+                            </h4>
+
+                            <div class="time-inputs">
+
+                                <input
+                                    type="number"
+                                    id="subtopicHours"
+                                    min="0"
+                                    max="24"
+                                    value="0"
+                                    placeholder="Hours">
+
+                                <input
+                                    type="number"
+                                    id="subtopicMinutes"
+                                    min="0"
+                                    max="59"
+                                    value="30"
+                                    placeholder="Minutes">
+
+                            </div>
+
+                            <div class="form-help">
+                                Hours / Minutes
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <div class="button-row">
+
+                <button
+                    type="submit"
+                    class="btn btn-primary">
+                    ➕ Add Exam
+                </button>
+
+                <button
+                    type="button"
+                    id="showPlansBtn"
+                    class="btn btn-secondary">
+                    📂 Show Previous Plans
+                </button>
+
+                <button
+                    type="button"
+                    id="clearFormBtn"
+                    class="btn btn-danger">
+                    🗑️ Clear Form
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+
+    <!-- =====================================================
+         COUNTDOWN
+         ===================================================== -->
+
+    <section
+        class="card countdown-section"
+        id="countdownSection">
+
+        <div class="countdown-box">
+
+            <h2 id="countdownExamName">
+                Exam Countdown
+            </h2>
+
+            <div
+                class="countdown-date"
+                id="countdownDate">
+            </div>
+
+            <div class="countdown-grid">
+
+                <div class="countdown-item">
+
+                    <div
+                        class="countdown-number"
+                        id="days">
+                        00
+                    </div>
+
+                    <div class="countdown-label">
+                        Days
+                    </div>
+
+                </div>
+
+
+                <div class="countdown-item">
+
+                    <div
+                        class="countdown-number"
+                        id="hours">
+                        00
+                    </div>
+
+                    <div class="countdown-label">
+                        Hours
+                    </div>
+
+                </div>
+
+
+                <div class="countdown-item">
+
+                    <div
+                        class="countdown-number"
+                        id="minutes">
+                        00
+                    </div>
+
+                    <div class="countdown-label">
+                        Minutes
+                    </div>
+
+                </div>
+
+
+                <div class="countdown-item">
+
+                    <div
+                        class="countdown-number"
+                        id="seconds">
+                        00
+                    </div>
+
+                    <div class="countdown-label">
+                        Seconds
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         GENERATED PLAN
+         ===================================================== -->
+
+    <section
+        class="card"
+        id="generatedPlan"
+        style="display:none;">
+
+        <div class="plan-header">
+
+            <div>
+
+                <h2>
+                    📋 Generated Study Plan
+                </h2>
+
+                <div
+                    class="plan-date"
+                    id="planDate">
+                </div>
+
+            </div>
+
+            <span
+                class="btn btn-success"
+                id="planStatus">
+                ACTIVE PLAN
+            </span>
+
+        </div>
+
+
+        <!-- SUMMARY -->
+
+        <div class="summary-grid">
+
+            <div class="summary-item">
+
+                <div
+                    class="summary-number"
+                    id="topicCount">
+                    0
+                </div>
+
+                <div class="summary-label">
+                    Topics
+                </div>
+
+            </div>
+
+
+            <div class="summary-item">
+
+                <div
+                    class="summary-number"
+                    id="subtopicCount">
+                    0
+                </div>
+
+                <div class="summary-label">
+                    Sub-topics
+                </div>
+
+            </div>
+
+
+            <div class="summary-item">
+
+                <div
+                    class="summary-number"
+                    id="topicTimeDisplay">
+                    0h
+                </div>
+
+                <div class="summary-label">
+                    Per Topic
+                </div>
+
+            </div>
+
+
+            <div class="summary-item">
+
+                <div
+                    class="summary-number"
+                    id="subtopicTimeDisplay">
+                    0m
+                </div>
+
+                <div class="summary-label">
+                    Per Sub-topic
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FLOWCHART -->
+
+        <div class="card-title">
+
+            <div class="card-title-icon">
+                🔀
+            </div>
+
+            <h2>
+                Study Plan Flowchart
+            </h2>
+
+        </div>
+
+
+        <div class="flowchart-wrapper">
+
+            <div
+                class="flowchart"
+                id="flowchart">
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         PREVIOUS PLANS
+         ===================================================== -->
+
+    <section
+        class="card previous-section"
+        id="previousSection">
+
+        <div class="card-title">
+
+            <div class="card-title-icon">
+                📂
+            </div>
+
+            <h2>
+                Previous Study Plans
+            </h2>
+
+        </div>
+
+
+        <div id="previousPlansContainer">
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =========================================================
+     FOOTER
+     ========================================================= -->
+
+<footer class="footer">
+
+    <p>
+        <strong>Exam Countdown & Study Planner</strong>
+    </p>
+
+    <p>
+        Stay organized • Stay focused • Stay consistent
+    </p>
+
+</footer>
+
+
+<script>
+/* =========================================================
+   EXAM COUNTDOWN & STUDY PLANNER
+   JAVASCRIPT
+   ========================================================= */
+
+
+/* =========================================================
+   ELEMENT REFERENCES
+   ========================================================= */
+
+const studyForm =
+    document.getElementById("studyForm");
+
+const message =
+    document.getElementById("message");
+
+const generatedPlan =
+    document.getElementById("generatedPlan");
+
+const flowchart =
+    document.getElementById("flowchart");
+
+const previousSection =
+    document.getElementById("previousSection");
+
+const previousPlansContainer =
+    document.getElementById("previousPlansContainer");
+
+const showPlansBtn =
+    document.getElementById("showPlansBtn");
+
+const clearFormBtn =
+    document.getElementById("clearFormBtn");
+
+const countdownSection =
+    document.getElementById("countdownSection");
+
+
+/* =========================================================
+   LOCAL STORAGE KEY
+   ========================================================= */
+
+const STORAGE_KEY =
+    "examStudyPlannerPlans";
+
+
+/* =========================================================
+   CURRENT COUNTDOWN
+   ========================================================= */
+
+let countdownInterval = null;
+
+
+/* =========================================================
+   HELPER: SHOW MESSAGE
+   ========================================================= */
+
+function showMessage(text, type) {
+
+    message.textContent = text;
+
+    message.className =
+        "message show " + type;
+
+    setTimeout(function () {
+
+        message.classList.remove("show");
+
+    }, 4000);
+}
+
+
+/* =========================================================
+   HELPER: GET PLANS
+   ========================================================= */
+
+function getPlans() {
+
+    try {
+
+        const saved =
+            localStorage.getItem(STORAGE_KEY);
+
+        return saved
+            ? JSON.parse(saved)
+            : [];
+
+    } catch (error) {
+
+        return [];
+
+    }
+}
+
+
+/* =========================================================
+   HELPER: SAVE PLANS
+   ========================================================= */
+
+function savePlans(plans) {
+
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(plans)
+    );
+
+}
+
+
+/* =========================================================
+   HELPER: FORMAT TIME
+   ========================================================= */
+
+function formatTime(hours, minutes) {
+
+    const h = Number(hours) || 0;
+    const m = Number(minutes) || 0;
+
+    let result = "";
+
+    if (h > 0) {
+        result += h + "h ";
+    }
+
+    if (m > 0) {
+        result += m + "m";
+    }
+
+    if (result.trim() === "") {
+        result = "0m";
+    }
+
+    return result.trim();
+}
+
+
+/* =========================================================
+   HELPER: FORMAT DATE
+   ========================================================= */
+
+function formatDate(dateString) {
+
+    const date =
+        new Date(dateString + "T00:00:00");
+
+    return date.toLocaleDateString(
+        undefined,
+        {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric"
+        }
+    );
+}
+
+
+/* =========================================================
+   HELPER: CREATE UNIQUE ID
+   ========================================================= */
+
+function createId() {
+
+    return Date.now().toString() +
+        Math.random()
+            .toString(36)
+            .substring(2, 8);
+
+}
+
+
+/* =========================================================
+   FORM SUBMISSION
+   ========================================================= */
+
+studyForm.addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+
+        /* GET VALUES */
+
+        const examName =
+            document
+                .getElementById("examName")
+                .value
+                .trim();
+
+        const examDate =
+            document
+                .getElementById("examDate")
+                .value;
+
+        const topicsText =
+            document
+                .getElementById("topics")
+                .value
+                .trim();
+
+        const subtopicsText =
+            document
+                .getElementById("subtopics")
+                .value
+                .trim();
+
+        const topicHours =
+            Number(
+                document
+                    .getElementById("topicHours")
+                    .value
+            ) || 0;
+
+        const topicMinutes =
+            Number(
+                document
+                    .getElementById("topicMinutes")
+                    .value
+            ) || 0;
+
+        const subtopicHours =
+            Number(
+                document
+                    .getElementById("subtopicHours")
+                    .value
+            ) || 0;
+
+        const subtopicMinutes =
+            Number(
+                document
+                    .getElementById("subtopicMinutes")
+                    .value
+            ) || 0;
+
+
+        /* =====================================================
+           VALIDATION
+           ===================================================== */
+
+        if (!examName) {
+
+            showMessage(
+                "Please enter the exam name.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        if (!examDate) {
+
+            showMessage(
+                "Please select the exam date.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        const today =
+            new Date();
+
+        today.setHours(0,0,0,0);
+
+        const selectedDate =
+            new Date(
+                examDate + "T00:00:00"
+            );
+
+
+        if (selectedDate < today) {
+
+            showMessage(
+                "Exam date cannot be in the past.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        if (!topicsText) {
+
+            showMessage(
+                "Please enter at least one study topic.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        if (!subtopicsText) {
+
+            showMessage(
+                "Please enter at least one sub-topic.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        if (
+            topicHours === 0 &&
+            topicMinutes === 0
+        ) {
+
+            showMessage(
+                "Please allocate study time for each topic.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        if (
+            subtopicHours === 0 &&
+            subtopicMinutes === 0
+        ) {
+
+            showMessage(
+                "Please allocate study time for each sub-topic.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        /* =====================================================
+           CREATE ARRAYS
+           ===================================================== */
+
+        const topics =
+            topicsText
+                .split(",")
+                .map(item => item.trim())
+                .filter(item => item !== "");
+
+
+        const subtopics =
+            subtopicsText
+                .split(",")
+                .map(item => item.trim())
+                .filter(item => item !== "");
+
+
+        if (topics.length === 0) {
+
+            showMessage(
+                "Please enter valid topics.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        if (subtopics.length === 0) {
+
+            showMessage(
+                "Please enter valid sub-topics.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        /* =====================================================
+           CREATE PLAN OBJECT
+           ===================================================== */
+
+        const plan = {
+
+            id: createId(),
+
+            examName: examName,
+
+            examDate: examDate,
+
+            topics: topics,
+
+            subtopics: subtopics,
+
+            topicHours: topicHours,
+
+            topicMinutes: topicMinutes,
+
+            subtopicHours: subtopicHours,
+
+            subtopicMinutes: subtopicMinutes,
+
+            createdAt:
+                new Date().toISOString()
+
+        };
+
+
+        /* =====================================================
+           SAVE TO LOCAL STORAGE
+           ===================================================== */
+
+        const plans =
+            getPlans();
+
+        plans.unshift(plan);
+
+        savePlans(plans);
+
+
+        /* =====================================================
+           DISPLAY PLAN
+           ===================================================== */
+
+        displayPlan(plan);
+
+        startCountdown(plan);
+
+
+        /* =====================================================
+           SUCCESS MESSAGE
+           ===================================================== */
+
+        showMessage(
+            "Study plan created successfully and saved!",
+            "success"
+        );
+
+
+        /* =====================================================
+           RESET FORM
+           ===================================================== */
+
+        studyForm.reset();
+
+        document.getElementById("topicHours").value = 1;
+        document.getElementById("topicMinutes").value = 0;
+
+        document.getElementById("subtopicHours").value = 0;
+        document.getElementById("subtopicMinutes").value = 30;
+
+    }
+);
+
+
+/* =========================================================
+   DISPLAY GENERATED PLAN
+   ========================================================= */
+
+function displayPlan(plan) {
+
+    generatedPlan.style.display = "block";
+
+    generatedPlan.classList.remove("fade-in");
+
+    void generatedPlan.offsetWidth;
+
+    generatedPlan.classList.add("fade-in");
+
+
+    /* PLAN DETAILS */
+
+    document.getElementById("planDate")
+        .textContent =
+        "Exam Date: " +
+        formatDate(plan.examDate);
+
+
+    document.getElementById("topicCount")
+        .textContent =
+        plan.topics.length;
+
+
+    document.getElementById("subtopicCount")
+        .textContent =
+        plan.subtopics.length;
+
+
+    document.getElementById("topicTimeDisplay")
+        .textContent =
+        formatTime(
+            plan.topicHours,
+            plan.topicMinutes
+        );
+
+
+    document.getElementById("subtopicTimeDisplay")
+        .textContent =
+        formatTime(
+            plan.subtopicHours,
+            plan.subtopicMinutes
+        );
+
+
+    /* =====================================================
+       CREATE FLOWCHART
+       ===================================================== */
+
+    flowchart.innerHTML = "";
+
+
+    /* EXAM NODE */
+
+    const examNode =
+        document.createElement("div");
+
+    examNode.className =
+        "flow-node exam";
+
+    examNode.innerHTML =
+        "<strong>🎯 " +
+        escapeHtml(plan.examName) +
+        "</strong>" +
+        "<small>Exam Date: " +
+        escapeHtml(formatDate(plan.examDate)) +
+        "</small>";
+
+    flowchart.appendChild(examNode);
+
+
+    /* TOPIC ARROW */
+
+    addArrow(flowchart);
+
+
+    /* TOPICS */
+
+    plan.topics.forEach(
+        function(topic, topicIndex) {
+
+            const group =
+                document.createElement("div");
+
+            group.className =
+                "topic-group";
+
+
+            /* TOPIC NODE */
+
+            const topicNode =
+                document.createElement("div");
+
+            topicNode.className =
+                "flow-node topic";
+
+            topicNode.innerHTML =
+                "<strong>📘 Topic " +
+                (topicIndex + 1) +
+                ": " +
+                escapeHtml(topic) +
+                "</strong>" +
+                "<small>Study Time: " +
+                formatTime(
+                    plan.topicHours,
+                    plan.topicMinutes
+                ) +
+                "</small>";
+
+
+            group.appendChild(topicNode);
+
+
+            /* ARROW */
+
+            const arrow =
+                document.createElement("div");
+
+            arrow.className =
+                "flow-arrow";
+
+            group.appendChild(arrow);
+
+
+            /* SUBTOPICS */
+
+            const children =
+                document.createElement("div");
+
+            children.className =
+                "topic-children";
+
+
+            /*
+                Connect available subtopics to
+                each topic in a visual structure.
+            */
+
+            let subtopicsForTopic = [];
+
+
+            if (plan.subtopics.length > 0) {
+
+                const startIndex =
+                    (
+                        topicIndex *
+                        Math.ceil(
+                            plan.subtopics.length /
+                            plan.topics.length
+                        )
+                    );
+
+
+                const chunkSize =
+                    Math.ceil(
+                        plan.subtopics.length /
+                        plan.topics.length
+                    );
+
+
+                subtopicsForTopic =
+                    plan.subtopics.slice(
+                        startIndex,
+                        startIndex + chunkSize
+                    );
+
+            }
+
+
+            /*
+                If this topic has no assigned
+                subtopic, show a general subtopic.
+            */
+
+            if (
+                subtopicsForTopic.length === 0
+            ) {
+
+                subtopicsForTopic = [
+                    "Review & Practice"
+                ];
+
+            }
+
+
+            subtopicsForTopic.forEach(
+                function(subtopic) {
+
+                    const subNode =
+                        document.createElement("div");
+
+                    subNode.className =
+                        "sub-node";
+
+                    subNode.innerHTML =
+                        "📝 " +
+                        escapeHtml(subtopic) +
+                        "<br>" +
+                        "<small>" +
+                        formatTime(
+                            plan.subtopicHours,
+                            plan.subtopicMinutes
+                        ) +
+                        "</small>";
+
+                    children.appendChild(
+                        subNode
+                    );
+
+                }
+            );
+
+
+            group.appendChild(children);
+
+            flowchart.appendChild(group);
+
+
+            /* ARROW BETWEEN TOPICS */
+
+            if (
+                topicIndex <
+                plan.topics.length - 1
+            ) {
+
+                addArrow(flowchart);
+
+            }
+
+        }
+    );
+
+
+    /* FINAL NODE */
+
+    addArrow(flowchart);
+
+
+    const finalNode =
+        document.createElement("div");
+
+    finalNode.className =
+        "flow-node study";
+
+    finalNode.innerHTML =
+        "<strong>✅ Final Revision & Practice</strong>" +
+        "<small>Review all topics before the exam</small>";
+
+    flowchart.appendChild(finalNode);
+
+
+    /* SCROLL TO PLAN */
+
+    setTimeout(
+        function() {
+
+            generatedPlan.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        },
+        150
+    );
+
+}
+
+
+/* =========================================================
+   ADD FLOW ARROW
+   ========================================================= */
+
+function addArrow(parent) {
+
+    const arrow =
+        document.createElement("div");
+
+    arrow.className =
+        "flow-arrow";
+
+    parent.appendChild(arrow);
+
+}
+
+
+/* =========================================================
+   ESCAPE HTML
+   ========================================================= */
+
+function escapeHtml(value) {
+
+    const div =
+        document.createElement("div");
+
+    div.textContent =
+        value;
+
+    return div.innerHTML;
+
+}
+
+
+/* =========================================================
+   COUNTDOWN
+   ========================================================= */
+
+function startCountdown(plan) {
+
+    if (countdownInterval) {
+
+        clearInterval(
+            countdownInterval
+        );
+
+    }
+
+
+    countdownSection.classList.add("show");
+
+
+    document.getElementById(
+        "countdownExamName"
+    ).textContent =
+        plan.examName;
+
+
+    document.getElementById(
+        "countdownDate"
+    ).textContent =
+        formatDate(plan.examDate);
+
+
+    function updateCountdown() {
+
+        /*
+            Countdown is set to midnight of
+            the selected exam date.
+        */
+
+        const target =
+            new Date(
+                plan.examDate +
+                "T00:00:00"
+            ).getTime();
+
+
+        const now =
+            new Date().getTime();
+
+
+        const difference =
+            target - now;
+
+
+        if (difference <= 0) {
+
+            document.getElementById("days")
+                .textContent = "00";
+
+            document.getElementById("hours")
+                .textContent = "00";
+
+            document.getElementById("minutes")
+                .textContent = "00";
+
+            document.getElementById("seconds")
+                .textContent = "00";
+
+            document.getElementById(
+                "planStatus"
+            ).textContent =
+                "EXAM DAY";
+
+            return;
+
+        }
+
+
+        const days =
+            Math.floor(
+                difference /
+                (1000 * 60 * 60 * 24)
+            );
+
+
+        const hours =
+            Math.floor(
+                (difference /
+                (1000 * 60 * 60)) %
+                24
+            );
+
+
+        const minutes =
+            Math.floor(
+                (difference /
+                (1000 * 60)) %
+                60
+            );
+
+
+        const seconds =
+            Math.floor(
+                (difference /
+                1000) %
+                60
+            );
+
+
+        document.getElementById("days")
+            .textContent =
+            String(days).padStart(2, "0");
+
+
+        document.getElementById("hours")
+            .textContent =
+            String(hours).padStart(2, "0");
+
+
+        document.getElementById("minutes")
+            .textContent =
+            String(minutes).padStart(2, "0");
+
+
+        document.getElementById("seconds")
+            .textContent =
+            String(seconds).padStart(2, "0");
+
+    }
+
+
+    updateCountdown();
+
+
+    countdownInterval =
+        setInterval(
+            updateCountdown,
+            1000
+        );
+
+}
+
+
+/* =========================================================
+   SHOW PREVIOUS PLANS
+   ========================================================= */
+
+showPlansBtn.addEventListener(
+    "click",
+    function() {
+
+        const plans =
+            getPlans();
+
+
+        previousSection.classList.add(
+            "show"
+        );
+
+
+        displayPreviousPlans(
+            plans
+        );
+
+
+        previousSection.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    }
+);
+
+
+/* =========================================================
+   DISPLAY PREVIOUS PLANS
+   ========================================================= */
+
+function displayPreviousPlans(plans) {
+
+    previousPlansContainer.innerHTML = "";
+
+
+    if (plans.length === 0) {
+
+        previousPlansContainer.innerHTML =
+            `
+            <div class="no-plans">
+                <div style="font-size:40px;">
+                    📚
+                </div>
+
+                <p>
+                    No previous study plans found.
+                </p>
+
+                <p style="font-size:12px;">
+                    Create your first plan above.
+                </p>
+            </div>
+            `;
+
+        return;
+
+    }
+
+
+    plans.forEach(
+        function(plan) {
+
+            const item =
+                document.createElement("div");
+
+            item.className =
+                "previous-plan fade-in";
+
+
+            item.innerHTML =
+                `
+                <div class="previous-top">
+
+                    <div>
+
+                        <h3>
+                            📖 ${escapeHtml(plan.examName)}
+                        </h3>
+
+                        <div class="previous-meta">
+
+                            Exam Date:
+                            ${escapeHtml(formatDate(plan.examDate))}
+
+                            <br>
+
+                            ${plan.topics.length}
+                            Topics •
+                            ${plan.subtopics.length}
+                            Sub-topics
+
+                        </div>
+
+                    </div>
+
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+
+                        <button
+                            class="btn btn-secondary"
+                            onclick="loadPlan('${plan.id}')">
+
+                            👁️ View
+
+                        </button>
+
+                        <button
+                            class="btn btn-danger"
+                            onclick="deletePlan('${plan.id}')">
+
+                            🗑️ Delete
+
+                        </button>
+
+                    </div>
+
+                </div>
+                `;
+
+
+            previousPlansContainer.appendChild(
+                item
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   LOAD PREVIOUS PLAN
+   ========================================================= */
+
+function loadPlan(id) {
+
+    const plans =
+        getPlans();
+
+
+    const plan =
+        plans.find(
+            item => item.id === id
+        );
+
+
+    if (!plan) {
+
+        showMessage(
+            "The selected study plan could not be found.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    displayPlan(plan);
+
+    startCountdown(plan);
+
+
+    showMessage(
+        "Previous study plan loaded successfully.",
+        "success"
+    );
+
+}
+
+
+/* =========================================================
+   DELETE PLAN
+   ========================================================= */
+
+function deletePlan(id) {
+
+    const plans =
+        getPlans();
+
+
+    const plan =
+        plans.find(
+            item => item.id === id
+        );
+
+
+    if (!plan) {
+        return;
+    }
+
+
+    const confirmed =
+        confirm(
+            "Are you sure you want to delete the study plan for \"" +
+            plan.examName +
+            "\"?"
+        );
+
+
+    if (!confirmed) {
+        return;
+    }
+
+
+    const updatedPlans =
+        plans.filter(
+            item => item.id !== id
+        );
+
+
+    savePlans(updatedPlans);
+
+
+    displayPreviousPlans(
+        updatedPlans
+    );
+
+
+    /*
+        If deleted plan was currently
+        displayed, hide generated plan.
+    */
+
+    generatedPlan.style.display =
+        "none";
+
+
+    if (
+        updatedPlans.length === 0
+    ) {
+
+        showMessage(
+            "Study plan deleted successfully.",
+            "success"
+        );
+
+    } else {
+
+        showMessage(
+            "Study plan deleted successfully.",
+            "success"
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   MAKE FUNCTIONS AVAILABLE TO BUTTONS
+   ========================================================= */
+
+window.loadPlan =
+    loadPlan;
+
+window.deletePlan =
+    deletePlan;
+
+
+/* =========================================================
+   CLEAR FORM
+   ========================================================= */
+
+clearFormBtn.addEventListener(
+    "click",
+    function() {
+
+        studyForm.reset();
+
+
+        document.getElementById(
+            "topicHours"
+        ).value = 1;
+
+
+        document.getElementById(
+            "topicMinutes"
+        ).value = 0;
+
+
+        document.getElementById(
+            "subtopicHours"
+        ).value = 0;
+
+
+        document.getElementById(
+            "subtopicMinutes"
+        ).value = 30;
+
+
+        showMessage(
+            "Form cleared.",
+            "success"
+        );
+
+    }
+);
+
+
+/* =========================================================
+   SET MINIMUM EXAM DATE
+   ========================================================= */
+
+function setMinimumDate() {
+
+    const dateInput =
+        document.getElementById(
+            "examDate"
+        );
+
+
+    const today =
+        new Date();
+
+
+    const year =
+        today.getFullYear();
+
+
+    const month =
+        String(
+            today.getMonth() + 1
+        ).padStart(2, "0");
+
+
+    const day =
+        String(
+            today.getDate()
+        ).padStart(2, "0");
+
+
+    dateInput.min =
+        `${year}-${month}-${day}`;
+
+}
+
+
+setMinimumDate();
+
+
+/* =========================================================
+   LOAD LAST PLAN AFTER REFRESH
+   ========================================================= */
+
+function loadLastPlan() {
+
+    const plans =
+        getPlans();
+
+
+    /*
+        The plans remain stored in Local Storage.
+        We automatically show the most recent plan
+        after refreshing the page.
+    */
+
+    if (plans.length > 0) {
+
+        const latestPlan =
+            plans[0];
+
+        displayPlan(
+            latestPlan
+        );
+
+        startCountdown(
+            latestPlan
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   INITIALIZE
+   ========================================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        loadLastPlan();
+
+    }
+);
+
+</script>
+
+</body>
+</html>
